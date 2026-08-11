@@ -1,0 +1,4 @@
+# scholar-skill 可选依赖
+# 仅 Google Scholar 后端需要 scholarly（其无官方 API，依赖抓取，可能不稳定）。
+# 其余数据库检索（pubmed/arxiv/europepmc/openalex/crossref）仅用 Python 标准库。
+scholarly>=1.7.0

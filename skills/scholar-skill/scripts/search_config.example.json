@@ -1,0 +1,7 @@
+{
+  "pubmed": "\"gut microbiome\"[tiab] AND (\"machine learning\"[tiab] OR \"deep learning\"[tiab]) AND 2020:2026[dp]",
+  "arxiv": "cat:q-bio.QM AND (abs:\"gut microbiome\" AND abs:\"machine learning\")",
+  "europepmc": "TITLE:\"gut microbiome\" AND ABSTRACT:\"machine learning\"",
+  "openalex": "gut microbiome machine learning",
+  "crossref": "gut microbiome machine learning"
+}
