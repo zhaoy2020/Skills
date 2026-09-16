@@ -1,0 +1,64 @@
+{
+  "_doc": "library.json 单条记录模板。字段含义见 references/library-format.md；tags/notes/user_status 由用户与下游技能维护。",
+  "schema_version": "1.0",
+  "topic": "<研究主题>",
+  "created_at": "<ISO8601>",
+  "updated_at": "<ISO8601>",
+  "counts": {
+    "total": 0,
+    "by_database": {},
+    "doi_verified": 0,
+    "fulltext_downloaded": 0
+  },
+  "records": [
+    {
+      "id": "rec-0001",
+      "title": "<题名>",
+      "authors": ["<Last First>"],
+      "year": "<YYYY>",
+      "venue": "<期刊或来源>",
+      "type": "<journal-article|review|preprint|...>",
+      "doi": "<10.xxxx/yyyy>",
+      "pmid": "",
+      "pmcid": "",
+      "arxiv_id": "",
+      "url": "",
+      "pdf_url": "",
+      "abstract": "",
+      "keywords": [],
+      "open_access": false,
+      "cited_by_count": null,
+      "sources": [
+        {
+          "database": "<pubmed|europepmc|arxiv|openalex|crossref|semantic_scholar|biorxiv|google_scholar>",
+          "query": "<该库使用的检索式>",
+          "retrieved_at": "<ISO8601>",
+          "url": "<记录链接>"
+        }
+      ],
+      "verification": {
+        "doi_status": "<verified|mismatch|unresolved|absent>",
+        "checked_at": "<ISO8601>",
+        "crossref_title": "",
+        "doi_source": "<crossref|title_match|source_metadata|>",
+        "flags": [],
+        "sources_used": [],
+        "notes": ""
+      },
+      "fulltext": {
+        "status": "<downloaded|available|abstract_only|unavailable>",
+        "path": "",
+        "source": "",
+        "url": ""
+      },
+      "related": {
+        "preprint": "",
+        "published": "",
+        "duplicates": []
+      },
+      "tags": [],
+      "notes": "",
+      "user_status": "unread"
+    }
+  ]
+}

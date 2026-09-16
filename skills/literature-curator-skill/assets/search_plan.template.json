@@ -1,0 +1,78 @@
+{
+  "_doc": "检索计划模板：填好后交给 scripts/build_queries.py --plan。concepts 即概念块（块间 AND，块内 OR）。",
+  "topic": "机器学习预测肠道微生物组与结直肠癌风险",
+  "topic_slug": "gut-microbiome-ml-crc",
+  "question": "机器学习方法能否基于肠道微生物组数据预测结直肠癌风险？",
+  "scope_note": "近 6 年、英文、以原始研究为主，兼顾少量权威综述",
+  "concepts": [
+    {
+      "label": "肠道微生物组",
+      "operator": "OR",
+      "field": "tiab",
+      "primary": "gut microbiome",
+      "terms": [
+        "gut microbiome",
+        "gut microbiota",
+        "intestinal microbiota",
+        "fecal microbiome"
+      ],
+      "controlled": [
+        "Gastrointestinal Microbiome"
+      ],
+      "truncate": false,
+      "note": "同义词覆盖肠道/粪便两种表述"
+    },
+    {
+      "label": "机器学习方法",
+      "operator": "OR",
+      "field": "tiab",
+      "primary": "machine learning",
+      "terms": [
+        "machine learning",
+        "deep learning",
+        "random forest",
+        "gradient boosting"
+      ],
+      "controlled": [
+        "Machine Learning"
+      ],
+      "truncate": false,
+      "note": "不列入 XGBoost 等过细方法，避免检索式过窄"
+    },
+    {
+      "label": "结直肠癌与风险预测",
+      "operator": "OR",
+      "field": "tiab",
+      "primary": "colorectal cancer",
+      "terms": [
+        "colorectal cancer",
+        "colorectal neoplasms",
+        "colon cancer",
+        "risk prediction"
+      ],
+      "controlled": [
+        "Colorectal Neoplasms"
+      ],
+      "truncate": false,
+      "note": "疾病与预测目标放在同一块，避免再加一层 AND"
+    }
+  ],
+  "exclude": [
+    "animal model"
+  ],
+  "filters": {
+    "since": 2020,
+    "until": 2026,
+    "languages": ["english"],
+    "types": ["review"],
+    "open_access_only": false
+  },
+  "databases": ["pubmed", "europepmc", "arxiv", "openalex", "crossref"],
+  "database_options": {
+    "biorxiv": {"server": "biorxiv", "max_pages": 10},
+    "semantic_scholar": {},
+    "google_scholar": {}
+  },
+  "max_results_per_database": 50,
+  "notes": "types 留空表示不限文献类型；types 会明显降低命中数，初筛通常留空。"
+}

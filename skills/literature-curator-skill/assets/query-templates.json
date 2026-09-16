@@ -1,0 +1,222 @@
+{
+  "_doc": "各数据库检索式组装模板，供 scripts/build_queries.py 读取。修改本文件即可调整组装规则（无需改代码）。",
+  "_placeholders": "{term} 词、{phrase} 已加引号的词、{field} 字段标签、{inner} 组内表达式、{since}/{until} 年份、{language} 语言、{value} 类型值",
+  "databases": {
+    "pubmed": {
+      "label": "PubMed",
+      "mode": "boolean",
+      "phrase": "\"{term}\"",
+      "field": "{phrase}[{field}]",
+      "field_map": {
+        "tiab": "tiab",
+        "ti": "ti",
+        "ab": "ab",
+        "tw": "tw",
+        "mh": "mh",
+        "au": "au",
+        "ta": "ta",
+        "ad": "ad"
+      },
+      "default_field": "tiab",
+      "controlled_field": "mh",
+      "and": " AND ",
+      "or": " OR ",
+      "not": " NOT ",
+      "group": "({inner})",
+      "truncate": true,
+      "truncate_template": "{term}*",
+      "exclude_template": "NOT ({inner})",
+      "exclude_joiner": " AND ",
+      "year_clause": "{since}:{until}[dp]",
+      "language_clause": "{language}[la]",
+      "language_map": {
+        "english": "english",
+        "chinese": "chinese",
+        "japanese": "japanese"
+      },
+      "type_clause": "{value}",
+      "type_map": {
+        "review": "review[pt]",
+        "systematic_review": "systematic[sb]",
+        "meta_analysis": "meta-analysis[pt]",
+        "clinical_trial": "clinical trial[pt]",
+        "randomized_controlled_trial": "randomized controlled trial[pt]",
+        "case_report": "case reports[pt]",
+        "guideline": "guideline[pt]"
+      },
+      "notes": "截词符不写入引号内；受控词用 [mh] 可自动包含下位词。"
+    },
+    "europepmc": {
+      "label": "Europe PMC",
+      "mode": "boolean",
+      "phrase": "\"{term}\"",
+      "field": "{field}:{phrase}",
+      "field_map": {
+        "tiab": "TITLE_ABS",
+        "ti": "TITLE",
+        "ab": "ABSTRACT",
+        "kw": "KW",
+        "mesh": "MESH",
+        "au": "AUTH",
+        "journal": "JOURNAL"
+      },
+      "default_field": "TITLE_ABS",
+      "controlled_field": "MESH",
+      "and": " AND ",
+      "or": " OR ",
+      "not": " NOT ",
+      "group": "({inner})",
+      "truncate": true,
+      "truncate_template": "{term}*",
+      "exclude_template": "NOT ({inner})",
+      "exclude_joiner": " AND ",
+      "year_clause": "(FIRST_PDATE:[{since}-01-01 TO {until}-12-31])",
+      "language_clause": "LANG:\"{language}\"",
+      "language_map": {
+        "english": "eng",
+        "chinese": "chi",
+        "japanese": "jpn"
+      },
+      "type_clause": "PUB_TYPE:\"{value}\"",
+      "type_map": {
+        "review": "review",
+        "systematic_review": "systematic review",
+        "meta_analysis": "meta-analysis",
+        "clinical_trial": "clinical trial",
+        "preprint": "preprint",
+        "editorial": "editorial"
+      },
+      "notes": "字段名大写加冒号；预印本来源为 SRC:PPR。"
+    },
+    "arxiv": {
+      "label": "arXiv",
+      "mode": "boolean",
+      "phrase": "\"{term}\"",
+      "field": "{field}:{phrase}",
+      "field_map": {
+        "tiab": "abs",
+        "ti": "ti",
+        "ab": "abs",
+        "all": "all",
+        "au": "au",
+        "cat": "cat",
+        "jr": "jr"
+      },
+      "default_field": "abs",
+      "controlled_field": "",
+      "and": " AND ",
+      "or": " OR ",
+      "not": " ANDNOT ",
+      "group": "({inner})",
+      "truncate": false,
+      "exclude_template": "ANDNOT ({inner})",
+      "exclude_joiner": " ",
+      "year_clause": "submittedDate:[{since}01010000 TO {until}12312359]",
+      "language_clause": "",
+      "type_clause": "",
+      "notes": "布尔运算符为 AND/OR/ANDNOT；分类用 cat:cs.LG 这类写法直接透传。"
+    },
+    "openalex": {
+      "label": "OpenAlex",
+      "mode": "filter",
+      "phrase": "\"{term}\"",
+      "field": "{field}:{phrase}",
+      "field_map": {
+        "tiab": "title_and_abstract.search",
+        "ti": "title.search",
+        "ab": "abstract.search",
+        "fulltext": "fulltext.search",
+        "all": "default.search"
+      },
+      "default_field": "title_and_abstract.search",
+      "field_position": "group",
+      "controlled_field": "",
+      "and": " AND ",
+      "or": " OR ",
+      "not": " NOT ",
+      "group": "({inner})",
+      "truncate": false,
+      "text_join": " ",
+      "quote_text": true,
+      "param_templates": {
+        "year": "publication_year:{since}-{until}",
+        "open_access": "is_oa:true",
+        "type": "type:{value}"
+      },
+      "type_map": {
+        "review": "review",
+        "article": "article",
+        "preprint": "preprint"
+      },
+      "notes": "filter 支持布尔，跨概念务必加括号；query 字段为自由文本回退。"
+    },
+    "crossref": {
+      "label": "Crossref",
+      "mode": "text",
+      "phrase": "\"{term}\"",
+      "quote_text": true,
+      "text_join": " ",
+      "param_templates": {
+        "open_access": "has-full-text:true",
+        "type": "type:{value}"
+      },
+      "type_map": {
+        "review": "journal-article",
+        "article": "journal-article",
+        "preprint": "posted-content",
+        "proceedings": "proceedings-article"
+      },
+      "notes": "Crossref 不做严格布尔检索，定位是元数据补全与 DOI 核验；出版日期过滤由脚本按 since/until 自动追加。"
+    },
+    "semantic_scholar": {
+      "label": "Semantic Scholar",
+      "mode": "text",
+      "phrase": "{term}",
+      "quote_text": false,
+      "text_join": " ",
+      "param_templates": {
+        "year": "{since}-{until}",
+        "publicationTypes": "JournalArticle,Review"
+      },
+      "type_map": {
+        "review": "Review",
+        "article": "JournalArticle",
+        "clinical_trial": "ClinicalTrial",
+        "conference": "Conference"
+      },
+      "notes": "多词之间为 AND 语义，不做布尔；需设置 S2_API_KEY 以免 429。"
+    },
+    "biorxiv": {
+      "label": "bioRxiv / medRxiv",
+      "mode": "terms",
+      "phrase": "{term}",
+      "quote_text": false,
+      "text_join": " ",
+      "notes": "接口不支持关键词检索，脚本按日期窗口抓取后用 concept_terms 本地过滤（块间 AND、块内 OR）。"
+    },
+    "google_scholar": {
+      "label": "Google Scholar",
+      "mode": "boolean",
+      "phrase": "\"{term}\"",
+      "field": "{field}:{phrase}",
+      "field_map": {
+        "tiab": "intitle",
+        "ti": "intitle"
+      },
+      "default_field": "",
+      "controlled_field": "",
+      "and": " ",
+      "or": " OR ",
+      "not": " ",
+      "group": "({inner})",
+      "truncate": false,
+      "exclude_template": "-{inner}",
+      "exclude_per_term": true,
+      "exclude_joiner": " ",
+      "year_clause": "{since}..{until}",
+      "language_clause": "",
+      "type_clause": "",
+      "notes": "词间为 AND；排除词用减号；年份写成 2020..2026 这样的区间。"
+    }
+  }
+}
